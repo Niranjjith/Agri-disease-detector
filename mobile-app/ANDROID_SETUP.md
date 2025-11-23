@@ -80,3 +80,4 @@ The Android platform has been configured for Android 15 (API 35) compatibility:
 
 The app should now deploy to your Android 15 device (V2334) successfully!
 
+

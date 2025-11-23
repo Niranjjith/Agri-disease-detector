@@ -63,3 +63,4 @@ npm start
 - MongoDB connection is required for full functionality.
 - The AI model service should be running on the configured `AI_MODEL_URL`.
 
+

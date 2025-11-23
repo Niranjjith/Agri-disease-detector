@@ -7,8 +7,10 @@ import '../../../core/constants/app_constants.dart';
 class TfLiteService {
   Interpreter? _interpreter;
   bool _isLoaded = false;
+  
+  bool get isLoaded => _isLoaded;
 
-  Future<void> loadModel() async {
+  Future<bool> loadModel() async {
     try {
       // Try to load from assets first
       try {
@@ -19,15 +21,22 @@ class TfLiteService {
         if (await modelFile.exists()) {
           _interpreter = Interpreter.fromFile(modelFile);
         } else {
-          throw Exception('Model file not found');
+          print('Warning: TFLite model file not found at ${AppConstants.tfliteModelPath}');
+          print('Disease detection will be disabled. Please add the model file to assets/models/');
+          _isLoaded = false;
+          return false;
         }
       }
 
       _interpreter!.allocateTensors();
       _isLoaded = true;
+      print('TFLite model loaded successfully');
+      return true;
     } catch (e) {
       print('Error loading TFLite model: $e');
-      rethrow;
+      print('Disease detection will be disabled');
+      _isLoaded = false;
+      return false;
     }
   }
 

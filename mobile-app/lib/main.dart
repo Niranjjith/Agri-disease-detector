@@ -15,11 +15,15 @@ import 'services/notification_service.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // Initialize Firebase
+  // Initialize Firebase (optional - app works without it)
+  bool firebaseInitialized = false;
   try {
     await Firebase.initializeApp();
+    firebaseInitialized = true;
+    print('Firebase initialized successfully');
   } catch (e) {
     print('Firebase initialization error: $e');
+    print('App will continue without Firebase features (push notifications disabled)');
   }
   
   // Initialize Hive for local storage

@@ -49,10 +49,19 @@ class _RealtimeCameraPageState extends State<RealtimeCameraPage> {
         );
 
         await _controller!.initialize();
-        await _tfliteService.loadModel();
+        
+        // Try to load model, but don't fail if it's missing
+        final modelLoaded = await _tfliteService.loadModel();
+        if (!modelLoaded) {
+          print('Camera initialized but disease detection is disabled (model not found)');
+        }
         
         setState(() => _isInitialized = true);
-        _startDetection();
+        
+        // Only start detection if model is loaded
+        if (modelLoaded) {
+          _startDetection();
+        }
       }
     } catch (e) {
       print('Error initializing camera: $e');
@@ -82,6 +91,10 @@ class _RealtimeCameraPageState extends State<RealtimeCameraPage> {
 
   void _startDetection() {
     _detectionTimer?.cancel();
+    // Only start detection if model is loaded
+    if (!_tfliteService.isLoaded) {
+      return;
+    }
     _detectionTimer = Timer.periodic(
       const Duration(milliseconds: AppConstants.detectionIntervalMs),
       (_) => _detectDisease(),
