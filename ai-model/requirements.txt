@@ -1,0 +1,11 @@
+tensorflow
+tensorflowjs
+tensorflow-datasets
+scikit-learn
+numpy
+matplotlib
+pillow
+fastapi
+uvicorn
+python-multipart
+opencv-python
